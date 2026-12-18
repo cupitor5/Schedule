@@ -61,6 +61,9 @@
       --appt: #059669;
       --appt-bg: #ecfdf5;
       --appt-border: #a7f3d0;
+      --repeat: #6d28d9;
+      --repeat-bg: #f5f3ff;
+      --repeat-border: #ddd6fe;
       --star: #f59e0b;
       --star-bg: #fffbeb;
       --danger: #dc2626;
@@ -550,6 +553,7 @@
     .badge-appt { background: var(--appt-bg); color: var(--appt); }
     .badge-method { background: #f1f5f9; color: #334155; }
     .badge-star { background: var(--star-bg); color: #b45309; border: 1px solid #fde68a; }
+    .badge-repeat { background: var(--repeat-bg); color: var(--repeat); border: 1px solid var(--repeat-border); }
     .badge-span {
       background: #e0f2fe;
       color: #0369a1;
@@ -817,7 +821,7 @@
       gap: 8px;
     }
 
-    .input, .textarea {
+    .input, .textarea, .select {
       width: 100%;
       border: 1.5px solid var(--border);
       border-radius: 10px;
@@ -828,7 +832,7 @@
       background: #ffffff;
     }
 
-    .input:focus, .textarea:focus {
+    .input:focus, .textarea:focus, .select:focus {
       outline: none;
       border-color: var(--work);
     }
@@ -913,6 +917,224 @@
       color: var(--work);
       background: var(--work-bg);
       border-color: var(--work-border);
+    }
+
+    /* 반복 일정 설정 UI */
+    .repeat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rep-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #475569;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rep-btn.active {
+      border-color: var(--repeat);
+      background: var(--repeat);
+      color: #ffffff;
+    }
+
+    .repeat-detail-box {
+      margin-top: 8px;
+      padding: 11px;
+      border-radius: 12px;
+      background: var(--repeat-bg);
+      border: 1px solid var(--repeat-border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .repeat-sub-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #5b21b6;
+      margin-bottom: 5px;
+    }
+
+    .weekday-picker {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .wd-btn {
+      border: 1px solid var(--repeat-border);
+      background: #ffffff;
+      color: #475569;
+      border-radius: 8px;
+      height: 34px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wd-btn.active {
+      border-color: var(--repeat);
+      background: var(--repeat);
+      color: #ffffff;
+    }
+
+    .nth-picker-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .nth-picker-row .select {
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      border-color: var(--repeat-border);
+    }
+
+    .range-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .range-btn {
+      border: 1px solid var(--repeat-border);
+      background: #ffffff;
+      color: #5b21b6;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .range-btn.active {
+      border-color: var(--repeat);
+      background: var(--repeat);
+      color: #ffffff;
+    }
+
+    .count-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .count-input-wrap .input {
+      width: 90px;
+      padding: 6px 10px;
+      font-size: 14px;
+      text-align: center;
+      border-color: var(--repeat-border);
+    }
+
+    .repeat-preview {
+      font-size: 12px;
+      color: #4c1d95;
+      background: #ffffff;
+      border: 1px dashed #c4b5fd;
+      border-radius: 9px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+
+    .repeat-preview strong {
+      color: var(--repeat);
+    }
+
+    /* 반복 시리즈 수정/삭제 안내 박스 */
+    .series-banner {
+      background: var(--repeat-bg);
+      border: 1px solid var(--repeat-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 13px;
+    }
+
+    .series-banner-head {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--repeat);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .scope-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .scope-btn {
+      border: 1px solid var(--repeat-border);
+      background: #ffffff;
+      color: #5b21b6;
+      border-radius: 9px;
+      padding: 7px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .scope-btn.active {
+      border-color: var(--repeat);
+      background: var(--repeat);
+      color: #ffffff;
+    }
+
+    .delete-confirm-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .delete-confirm-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--danger);
+    }
+
+    .delete-confirm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .del-opt-btn {
+      border: 1px solid var(--danger-border);
+      background: #ffffff;
+      color: var(--danger);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .del-opt-btn.solid {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .del-opt-btn.cancel {
+      border-color: var(--border);
+      color: #475569;
     }
 
     .tag-row {
@@ -1132,6 +1354,18 @@
         <button class="close-btn" id="closeItemModal" aria-label="닫기">×</button>
       </div>
       <form id="itemForm">
+        <!-- 반복 시리즈 일정 수정 시 표시되는 적용 범위 선택 -->
+        <div class="series-banner hidden" id="seriesBanner">
+          <div class="series-banner-head">
+            <span id="seriesBannerText">🔁 반복 일정</span>
+            <span id="seriesCountText"></span>
+          </div>
+          <div class="scope-group" id="seriesScopeGroup">
+            <button type="button" class="scope-btn active" data-scope="single">이 일정만 수정</button>
+            <button type="button" class="scope-btn" data-scope="future">이후 반복 모두 수정</button>
+          </div>
+        </div>
+
         <div class="form-row">
           <div class="type-star-row">
             <div class="seg-group">
@@ -1174,6 +1408,76 @@
           </div>
         </div>
 
+        <!-- 반복 설정 영역 (원클릭 프리셋) -->
+        <div class="form-row" id="repeatRow">
+          <label class="form-label">반복 등록 (원클릭 자동 저장)</label>
+          <div class="repeat-chips" id="repeatChips">
+            <button type="button" class="rep-btn active" data-repeat="none">안 함</button>
+            <button type="button" class="rep-btn" data-repeat="weekly" id="repWeeklyChip">매주</button>
+            <button type="button" class="rep-btn" data-repeat="biweekly" id="repBiweeklyChip">격주</button>
+            <button type="button" class="rep-btn" data-repeat="monthly_date" id="repMonthlyDateChip">매달 같은 날</button>
+            <button type="button" class="rep-btn" data-repeat="monthly_nth" id="repMonthlyNthChip">매달 N째 요일</button>
+          </div>
+
+          <div class="repeat-detail-box hidden" id="repeatDetailBox">
+            <!-- 매주 선택 시: 복수 요일 선택 가능 -->
+            <div id="weeklyDaysWrap" class="hidden">
+              <div class="repeat-sub-label">반복 요일 (여러 요일 동시 선택 가능)</div>
+              <div class="weekday-picker" id="weekdayPicker">
+                <button type="button" class="wd-btn" data-dow="1">월</button>
+                <button type="button" class="wd-btn" data-dow="2">화</button>
+                <button type="button" class="wd-btn" data-dow="3">수</button>
+                <button type="button" class="wd-btn" data-dow="4">목</button>
+                <button type="button" class="wd-btn" data-dow="5">금</button>
+                <button type="button" class="wd-btn" data-dow="6">토</button>
+                <button type="button" class="wd-btn" data-dow="0">일</button>
+              </div>
+            </div>
+
+            <!-- 매달 몇번째 몇요일 선택 시 -->
+            <div id="monthlyNthWrap" class="hidden">
+              <div class="repeat-sub-label">매달 몇 번째 무슨 요일</div>
+              <div class="nth-picker-row">
+                <select id="nthWeekSelect" class="select">
+                  <option value="1">1번째 주</option>
+                  <option value="2">2번째 주</option>
+                  <option value="3">3번째 주</option>
+                  <option value="4">4번째 주</option>
+                  <option value="last">마지막 주</option>
+                </select>
+                <select id="nthDowSelect" class="select">
+                  <option value="1">월요일</option>
+                  <option value="2">화요일</option>
+                  <option value="3">수요일</option>
+                  <option value="4">목요일</option>
+                  <option value="5">금요일</option>
+                  <option value="6">토요일</option>
+                  <option value="0">일요일</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 반복 기간/횟수 -->
+            <div>
+              <div class="repeat-sub-label">반복 저장 기간</div>
+              <div class="range-chips" id="repeatRangeChips">
+                <button type="button" class="range-btn" data-range="1m">1개월</button>
+                <button type="button" class="range-btn active" data-range="3m">3개월</button>
+                <button type="button" class="range-btn" data-range="6m">6개월</button>
+                <button type="button" class="range-btn" data-range="12m">1년</button>
+                <button type="button" class="range-btn" data-range="count">횟수 지정</button>
+              </div>
+              <div class="count-input-wrap hidden" id="repeatCountWrap">
+                <span style="font-size:12px;font-weight:700;color:#5b21b6;">총</span>
+                <input type="number" id="repeatCountInput" class="input" min="2" max="52" value="4" />
+                <span style="font-size:12px;font-weight:700;color:#5b21b6;">회 생성 (최대 52회)</span>
+              </div>
+            </div>
+
+            <div class="repeat-preview" id="repeatPreview"></div>
+          </div>
+        </div>
+
         <div class="form-row" id="methodRow">
           <label class="form-label">전달 방식 (선택)</label>
           <div class="tag-row" id="methodTags"></div>
@@ -1191,7 +1495,17 @@
           <textarea id="contentInput" class="textarea" rows="2" placeholder="전달할 업무 내용을 입력하세요" required></textarea>
         </div>
 
-        <div class="modal-footer">
+        <!-- 반복 일정 삭제 선택 패널 -->
+        <div class="delete-confirm-box hidden" id="deleteConfirmBox">
+          <div class="delete-confirm-title">반복 일정 삭제 범위를 선택하세요</div>
+          <div class="delete-confirm-actions">
+            <button type="button" class="del-opt-btn" id="delSingleOptBtn">이 일정만 삭제</button>
+            <button type="button" class="del-opt-btn solid" id="delFutureOptBtn">이후 반복 일정 모두 삭제</button>
+            <button type="button" class="del-opt-btn cancel" id="delCancelOptBtn">취소</button>
+          </div>
+        </div>
+
+        <div class="modal-footer" id="modalFooter">
           <button type="button" class="btn-danger hidden" id="deleteBtn">삭제</button>
           <button type="submit" class="btn-primary" id="saveBtn">저장</button>
         </div>
@@ -1225,6 +1539,8 @@
       const STORAGE_KEY = 'weekly_work_schedule_v1';
       const METHODS = ['메일', '메신저', '전화', '공문', '대면'];
       const DOW_LABELS = ['월', '화', '수', '목', '금', '토', '일'];
+      const JS_DOW_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
+      const MAX_REPEAT_OCCURRENCES = 80;
 
       let items = loadItems();
       let selectedDate = getTodayStr();
@@ -1235,11 +1551,22 @@
 
       // 폼 상태
       let editingId = null;
+      let editingSeriesId = null;
+      let editingOrigDate = '';
+      let seriesEditScope = 'single'; // 'single' | 'future'
       let formType = 'work';
       let formImportant = false;
       let formMethod = '';
       let formMultiDay = false;
       let formNights = 0;
+
+      // 반복 설정 상태
+      let formRepeatType = 'none'; // 'none' | 'weekly' | 'biweekly' | 'monthly_date' | 'monthly_nth'
+      let formWeeklyDows = []; // JS getDay() 값 (0=일..6=토)
+      let formNthWeek = '1'; // '1'|'2'|'3'|'4'|'last'
+      let formNthDow = 1; // 0..6
+      let formRepeatRange = '3m'; // '1m' | '3m' | '6m' | '12m' | 'count'
+      let formRepeatCount = 4;
 
       // DOM 요소
       const todaySummaryPill = document.getElementById('todaySummaryPill');
@@ -1263,6 +1590,11 @@
       const itemModalEl = document.getElementById('itemModal');
       const itemModalTitleEl = document.getElementById('itemModalTitle');
       const itemFormEl = document.getElementById('itemForm');
+      const seriesBannerEl = document.getElementById('seriesBanner');
+      const seriesBannerTextEl = document.getElementById('seriesBannerText');
+      const seriesCountTextEl = document.getElementById('seriesCountText');
+      const seriesScopeGroupEl = document.getElementById('seriesScopeGroup');
+
       const typeWorkBtn = document.getElementById('typeWorkBtn');
       const typeApptBtn = document.getElementById('typeApptBtn');
       const starToggleBtn = document.getElementById('starToggleBtn');
@@ -1274,6 +1606,24 @@
       const endDateBox = document.getElementById('endDateBox');
       const endDateInput = document.getElementById('endDateInput');
       const durationSummaryEl = document.getElementById('durationSummary');
+
+      const repeatRowEl = document.getElementById('repeatRow');
+      const repeatChipsEl = document.getElementById('repeatChips');
+      const repWeeklyChip = document.getElementById('repWeeklyChip');
+      const repBiweeklyChip = document.getElementById('repBiweeklyChip');
+      const repMonthlyDateChip = document.getElementById('repMonthlyDateChip');
+      const repMonthlyNthChip = document.getElementById('repMonthlyNthChip');
+      const repeatDetailBox = document.getElementById('repeatDetailBox');
+      const weeklyDaysWrap = document.getElementById('weeklyDaysWrap');
+      const weekdayPickerEl = document.getElementById('weekdayPicker');
+      const monthlyNthWrap = document.getElementById('monthlyNthWrap');
+      const nthWeekSelect = document.getElementById('nthWeekSelect');
+      const nthDowSelect = document.getElementById('nthDowSelect');
+      const repeatRangeChipsEl = document.getElementById('repeatRangeChips');
+      const repeatCountWrap = document.getElementById('repeatCountWrap');
+      const repeatCountInput = document.getElementById('repeatCountInput');
+      const repeatPreviewEl = document.getElementById('repeatPreview');
+
       const methodRow = document.getElementById('methodRow');
       const methodTagsEl = document.getElementById('methodTags');
       const targetLabel = document.getElementById('targetLabel');
@@ -1282,6 +1632,11 @@
       const recentTargetsEl = document.getElementById('recentTargets');
       const contentLabel = document.getElementById('contentLabel');
       const contentInput = document.getElementById('contentInput');
+      const deleteConfirmBox = document.getElementById('deleteConfirmBox');
+      const delSingleOptBtn = document.getElementById('delSingleOptBtn');
+      const delFutureOptBtn = document.getElementById('delFutureOptBtn');
+      const delCancelOptBtn = document.getElementById('delCancelOptBtn');
+      const modalFooterEl = document.getElementById('modalFooter');
       const deleteBtn = document.getElementById('deleteBtn');
       const saveBtn = document.getElementById('saveBtn');
 
@@ -1340,6 +1695,38 @@
         return res;
       }
 
+      function addMonthsClamped(d, months) {
+        const targetMonthIdx = d.getMonth() + months;
+        const targetYear = d.getFullYear() + Math.floor(targetMonthIdx / 12);
+        const normMonth = ((targetMonthIdx % 12) + 12) % 12;
+        const maxDay = new Date(targetYear, normMonth + 1, 0).getDate();
+        return new Date(targetYear, normMonth, Math.min(d.getDate(), maxDay));
+      }
+
+      function getNthWeekdayInMonth(year, monthIdx, dow, nth) {
+        const lastDay = new Date(year, monthIdx + 1, 0).getDate();
+        if (nth === 'last') {
+          const lastDateObj = new Date(year, monthIdx, lastDay);
+          const diff = (lastDateObj.getDay() - dow + 7) % 7;
+          return new Date(year, monthIdx, lastDay - diff);
+        }
+        const n = Number(nth);
+        const firstDow = new Date(year, monthIdx, 1).getDay();
+        const offset = (dow - firstDow + 7) % 7;
+        const day = 1 + offset + (n - 1) * 7;
+        if (day > lastDay) return null;
+        return new Date(year, monthIdx, day);
+      }
+
+      function getDateNthInfo(dateStr) {
+        const d = parseDateStr(dateStr);
+        const dow = d.getDay();
+        const dom = d.getDate();
+        const nthNum = Math.ceil(dom / 7);
+        const nth = nthNum >= 5 ? 'last' : String(nthNum);
+        return { dow, dom, nth, nthLabel: nth === 'last' ? '마지막' : `${nth}째` };
+      }
+
       function getItemEndDate(it) {
         return (it.endDate && it.endDate > it.date) ? it.endDate : it.date;
       }
@@ -1364,8 +1751,7 @@
 
       function getKoreanDow(dateStr) {
         const d = parseDateStr(dateStr);
-        const map = ['일', '월', '화', '수', '목', '금', '토'];
-        return map[d.getDay()];
+        return JS_DOW_LABELS[d.getDay()];
       }
 
       function formatShortDate(dateStr) {
@@ -1406,6 +1792,94 @@
         }
       }
 
+      /* 반복 날짜 목록 계산 */
+      function computeRepeatDates() {
+        const startStr = dateInput.value || getTodayStr();
+        if (formRepeatType === 'none') return [startStr];
+
+        const startD = parseDateStr(startStr);
+        let maxDateStr = null;
+        let maxCount = MAX_REPEAT_OCCURRENCES;
+
+        if (formRepeatRange === 'count') {
+          const cnt = Math.max(2, Math.min(52, Number(formRepeatCount) || 4));
+          maxCount = cnt;
+        } else {
+          const months = Number(formRepeatRange.replace('m', '')) || 3;
+          const endLimit = addDays(addMonthsClamped(startD, months), -1);
+          maxDateStr = formatDateStr(endLimit);
+        }
+
+        const dates = [];
+
+        if (formRepeatType === 'weekly') {
+          const activeDows = formWeeklyDows.length > 0 ? formWeeklyDows : [startD.getDay()];
+          let cur = new Date(startD.getFullYear(), startD.getMonth(), startD.getDate());
+          for (let step = 0; step < 400 && dates.length < maxCount; step++) {
+            const curStr = formatDateStr(cur);
+            if (maxDateStr && curStr > maxDateStr) break;
+            if (activeDows.includes(cur.getDay())) {
+              dates.push(curStr);
+            }
+            cur = addDays(cur, 1);
+          }
+        } else if (formRepeatType === 'biweekly') {
+          let cur = new Date(startD.getFullYear(), startD.getMonth(), startD.getDate());
+          for (let i = 0; i < maxCount; i++) {
+            const curStr = formatDateStr(cur);
+            if (maxDateStr && curStr > maxDateStr) break;
+            dates.push(curStr);
+            cur = addDays(cur, 14);
+          }
+        } else if (formRepeatType === 'monthly_date') {
+          for (let m = 0; m < 60 && dates.length < maxCount; m++) {
+            const cur = addMonthsClamped(startD, m);
+            const curStr = formatDateStr(cur);
+            if (maxDateStr && curStr > maxDateStr) break;
+            dates.push(curStr);
+          }
+        } else if (formRepeatType === 'monthly_nth') {
+          const targetDow = Number(formNthDow);
+          const targetNth = formNthWeek;
+          for (let m = 0; m < 60 && dates.length < maxCount; m++) {
+            const totalM = startD.getMonth() + m;
+            const y = startD.getFullYear() + Math.floor(totalM / 12);
+            const mo = ((totalM % 12) + 12) % 12;
+            const candidate = getNthWeekdayInMonth(y, mo, targetDow, targetNth);
+            if (!candidate) continue;
+            const candStr = formatDateStr(candidate);
+            if (candStr < startStr) continue;
+            if (maxDateStr && candStr > maxDateStr) break;
+            dates.push(candStr);
+          }
+        }
+
+        return dates.length > 0 ? dates : [startStr];
+      }
+
+      function buildRepeatLabel() {
+        const startStr = dateInput.value || getTodayStr();
+        const info = getDateNthInfo(startStr);
+        if (formRepeatType === 'weekly') {
+          const order = [1, 2, 3, 4, 5, 6, 0];
+          const chosen = order.filter(d => formWeeklyDows.includes(d));
+          const list = chosen.length > 0 ? chosen : [info.dow];
+          return `매주 ${list.map(d => JS_DOW_LABELS[d]).join('·')}`;
+        }
+        if (formRepeatType === 'biweekly') {
+          return `격주 ${JS_DOW_LABELS[info.dow]}`;
+        }
+        if (formRepeatType === 'monthly_date') {
+          return `매달 ${info.dom}일`;
+        }
+        if (formRepeatType === 'monthly_nth') {
+          const nthTxt = formNthWeek === 'last' ? '마지막' : `${formNthWeek}째`;
+          return `매달 ${nthTxt} ${JS_DOW_LABELS[Number(formNthDow)]}`;
+        }
+        return '';
+      }
+
+      // 전체 렌더링
       function renderAll() {
         renderHeader();
         renderWeekStrip();
@@ -1471,7 +1945,6 @@
         weekStripEl.innerHTML = html;
       }
 
-      /* 주간 바 하단 연속 일정 연결 띠 렌더링 */
       function renderMultiDayLanes() {
         const weekStartStr = formatDateStr(weekStart);
         const weekEndStr = formatDateStr(addDays(weekStart, 6));
@@ -1510,7 +1983,6 @@
           return (a.item.createdAt || 0) - (b.item.createdAt || 0);
         });
 
-        // 겹치지 않는 일정끼리 같은 줄(lane)에 배치
         const lanes = [];
         segments.forEach(seg => {
           let placed = false;
@@ -1634,6 +2106,10 @@
           rangeSubHtml = `<div class="card-range-sub">📅 ${formatShortDate(it.date)} ~ ${formatShortDate(endDate)}</div>`;
         }
 
+        const repeatBadgeHtml = it.repeatLabel
+          ? `<span class="badge badge-repeat">🔁 ${escapeHtml(it.repeatLabel)}</span>`
+          : '';
+
         const cardClasses = [
           'card',
           isWork ? 'type-work' : 'type-appointment',
@@ -1654,6 +2130,7 @@
                 <span class="time-text">${escapeHtml(timeStr)}</span>
                 <span class="badge ${isWork ? 'badge-work' : 'badge-appt'}">${isWork ? '업무' : '약속'}</span>
                 ${isWork && it.method ? `<span class="badge badge-method">${escapeHtml(it.method)}</span>` : ''}
+                ${repeatBadgeHtml}
               </div>
               ${rangeSubHtml}
               <div class="card-main">
@@ -1699,7 +2176,6 @@
         }
 
         if (viewMode === 'day') {
-          // 일간 화면에서는 연속 일정을 상단에, 당일 일정을 아래에 배치
           const multiFirst = filtered.slice().sort((a, b) => {
             const ma = isMultiDay(a) ? 0 : 1;
             const mb = isMultiDay(b) ? 0 : 1;
@@ -1742,7 +2218,6 @@
           return;
         }
 
-        // 중요 / 기한 경과 모드는 시작일 기준 그룹 표시
         const grouped = {};
         filtered.forEach(it => {
           if (!grouped[it.date]) grouped[it.date] = [];
@@ -1795,6 +2270,74 @@
         });
       }
 
+      /* 반복 설정 UI 동기화 */
+      function syncRepeatUI() {
+        // 기존 반복 시리즈 수정 중에는 새 반복 생성 UI 숨김
+        if (editingId && editingSeriesId) {
+          repeatRowEl.classList.add('hidden');
+          return;
+        }
+        repeatRowEl.classList.remove('hidden');
+
+        const startStr = dateInput.value || getTodayStr();
+        const info = getDateNthInfo(startStr);
+        const dowKor = JS_DOW_LABELS[info.dow];
+
+        repWeeklyChip.textContent = `매주 (${dowKor})`;
+        repBiweeklyChip.textContent = `격주 (${dowKor})`;
+        repMonthlyDateChip.textContent = `매달 ${info.dom}일`;
+        repMonthlyNthChip.textContent = `매달 ${info.nthLabel} ${dowKor}`;
+
+        repeatChipsEl.querySelectorAll('.rep-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.repeat === formRepeatType);
+        });
+
+        if (formRepeatType === 'none') {
+          repeatDetailBox.classList.add('hidden');
+          saveBtn.textContent = editingId ? '수정 저장' : '저장';
+          return;
+        }
+
+        repeatDetailBox.classList.remove('hidden');
+        weeklyDaysWrap.classList.toggle('hidden', formRepeatType !== 'weekly');
+        monthlyNthWrap.classList.toggle('hidden', formRepeatType !== 'monthly_nth');
+
+        // 요일 선택 버튼 표시
+        weekdayPickerEl.querySelectorAll('.wd-btn').forEach(btn => {
+          const d = Number(btn.dataset.dow);
+          btn.classList.toggle('active', formWeeklyDows.includes(d));
+        });
+
+        // 매달 N번째 요일 드롭다운 동기화
+        nthWeekSelect.value = formNthWeek;
+        nthDowSelect.value = String(formNthDow);
+
+        // 반복 기간 버튼 표시
+        repeatRangeChipsEl.querySelectorAll('.range-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.range === formRepeatRange);
+        });
+        repeatCountWrap.classList.toggle('hidden', formRepeatRange !== 'count');
+        repeatCountInput.value = formRepeatCount;
+
+        // 미리보기 업데이트
+        const dates = computeRepeatDates();
+        const label = buildRepeatLabel();
+        const sample = dates.slice(0, 4).map(formatShortDate).join(', ');
+        const moreText = dates.length > 4 ? ` 외 ${dates.length - 4}건` : '';
+        const rangeText = dates.length > 1
+          ? `${dates[0].replace(/-/g, '.')} ~ ${dates[dates.length - 1].replace(/-/g, '.')}`
+          : dates[0].replace(/-/g, '.');
+
+        repeatPreviewEl.innerHTML = `
+          <strong>${escapeHtml(label)} · 총 ${dates.length}건 자동 저장</strong> (${rangeText})<br />
+          <span style="color:#6d28d9;">예정: ${escapeHtml(sample)}${moreText}</span>
+        `;
+
+        saveBtn.textContent = editingId
+          ? `반복 포함 총 ${dates.length}건 저장`
+          : `반복 일정 ${dates.length}건 저장`;
+      }
+
       function syncFormUI() {
         const isWork = formType === 'work';
         typeWorkBtn.className = `seg-btn ${isWork ? 'active-work' : ''}`;
@@ -1807,7 +2350,7 @@
         targetLabel.textContent = isWork ? '전달 대상 (필수)' : '대상 / 장소 (필수)';
         targetInput.placeholder = isWork ? '예: 김팀장, ○○과' : '예: 가족, 제주도';
         contentLabel.textContent = isWork ? '전달할 업무 내용 (필수)' : '약속 / 여행 내용 (필수)';
-        contentInput.placeholder = isWork ? '전달할 업무 내용을 입력하세요' : '예: 겨울 가족여행, 워크숍 등';
+        contentInput.placeholder = isWork ? '전달할 업무 내용을 입력하세요' : '예: 겨울 가족여행, 정기 모임 등';
 
         methodRow.classList.toggle('hidden', !isWork);
         methodTagsEl.innerHTML = METHODS.map(m => `
@@ -1815,6 +2358,7 @@
         `).join('');
 
         syncDurationUI();
+        syncRepeatUI();
       }
 
       function populateTargetSuggestions() {
@@ -1835,11 +2379,24 @@
         ).join('');
       }
 
+      function syncDateDefaultsForRepeat(dateStr) {
+        const info = getDateNthInfo(dateStr);
+        formWeeklyDows = [info.dow];
+        formNthWeek = info.nth;
+        formNthDow = info.dow;
+      }
+
       function openAddModal() {
         editingId = null;
+        editingSeriesId = null;
+        editingOrigDate = '';
+        seriesEditScope = 'single';
+
         itemModalTitleEl.textContent = '일정 추가';
-        saveBtn.textContent = '저장';
         deleteBtn.classList.add('hidden');
+        seriesBannerEl.classList.add('hidden');
+        deleteConfirmBox.classList.add('hidden');
+        modalFooterEl.classList.remove('hidden');
 
         formType = activeFilter === 'appointment' ? 'appointment' : 'work';
         formImportant = viewMode === 'important' || activeFilter === 'important';
@@ -1847,10 +2404,16 @@
         formMultiDay = false;
         formNights = 0;
 
-        dateInput.value = (viewMode === 'overdue' || viewMode === 'important') ? getTodayStr() : selectedDate;
+        const baseDate = (viewMode === 'overdue' || viewMode === 'important') ? getTodayStr() : selectedDate;
+        dateInput.value = baseDate;
         timeInput.value = '';
         targetInput.value = '';
         contentInput.value = '';
+
+        formRepeatType = 'none';
+        formRepeatRange = '3m';
+        formRepeatCount = 4;
+        syncDateDefaultsForRepeat(baseDate);
 
         syncFormUI();
         populateTargetSuggestions();
@@ -1862,9 +2425,26 @@
         if (!item) return;
 
         editingId = id;
+        editingSeriesId = item.seriesId || null;
+        editingOrigDate = item.date;
+        seriesEditScope = 'single';
+
         itemModalTitleEl.textContent = '일정 수정';
-        saveBtn.textContent = '수정 저장';
         deleteBtn.classList.remove('hidden');
+        deleteConfirmBox.classList.add('hidden');
+        modalFooterEl.classList.remove('hidden');
+
+        if (editingSeriesId) {
+          const futureCnt = items.filter(it => it.seriesId === editingSeriesId && it.date >= item.date).length;
+          seriesBannerEl.classList.remove('hidden');
+          seriesBannerTextEl.textContent = `🔁 반복 일정 (${item.repeatLabel || '반복'})`;
+          seriesCountTextEl.textContent = `이후 포함 ${futureCnt}건`;
+          seriesScopeGroupEl.querySelectorAll('.scope-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.scope === 'single');
+          });
+        } else {
+          seriesBannerEl.classList.add('hidden');
+        }
 
         formType = item.type === 'appointment' ? 'appointment' : 'work';
         formImportant = Boolean(item.important);
@@ -1882,6 +2462,11 @@
           formMultiDay = false;
           formNights = 0;
         }
+
+        formRepeatType = 'none';
+        formRepeatRange = '3m';
+        formRepeatCount = 4;
+        syncDateDefaultsForRepeat(item.date);
 
         syncFormUI();
         populateTargetSuggestions();
@@ -1989,6 +2574,15 @@
         if (e.target === itemModalEl) closeItemModal();
       });
 
+      seriesScopeGroupEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.scope-btn');
+        if (!btn) return;
+        seriesEditScope = btn.dataset.scope;
+        seriesScopeGroupEl.querySelectorAll('.scope-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+      });
+
       typeWorkBtn.addEventListener('click', () => {
         formType = 'work';
         syncFormUI();
@@ -2011,7 +2605,9 @@
 
       dateInput.addEventListener('change', () => {
         if (!dateInput.value) return;
+        syncDateDefaultsForRepeat(dateInput.value);
         syncDurationUI();
+        syncRepeatUI();
       });
 
       durationChipsEl.addEventListener('click', (e) => {
@@ -2047,6 +2643,67 @@
         syncDurationUI();
       });
 
+      // 반복 프리셋 클릭
+      repeatChipsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.rep-btn');
+        if (!btn) return;
+        const nextType = btn.dataset.repeat;
+        formRepeatType = nextType;
+        const startStr = dateInput.value || getTodayStr();
+        syncDateDefaultsForRepeat(startStr);
+
+        // 반복 유형별 편리한 기본 기간 자동 제안
+        if (nextType === 'monthly_date' || nextType === 'monthly_nth') {
+          if (formRepeatRange === '1m' || formRepeatRange === '3m') {
+            formRepeatRange = '12m';
+          }
+        } else if (nextType === 'weekly' || nextType === 'biweekly') {
+          if (formRepeatRange === '12m') {
+            formRepeatRange = '3m';
+          }
+        }
+        syncRepeatUI();
+      });
+
+      weekdayPickerEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.wd-btn');
+        if (!btn) return;
+        const dow = Number(btn.dataset.dow);
+        if (formWeeklyDows.includes(dow)) {
+          if (formWeeklyDows.length > 1) {
+            formWeeklyDows = formWeeklyDows.filter(d => d !== dow);
+          }
+        } else {
+          formWeeklyDows.push(dow);
+        }
+        syncRepeatUI();
+      });
+
+      nthWeekSelect.addEventListener('change', () => {
+        formNthWeek = nthWeekSelect.value;
+        syncRepeatUI();
+      });
+
+      nthDowSelect.addEventListener('change', () => {
+        formNthDow = Number(nthDowSelect.value);
+        syncRepeatUI();
+      });
+
+      repeatRangeChipsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.range-btn');
+        if (!btn) return;
+        formRepeatRange = btn.dataset.range;
+        syncRepeatUI();
+      });
+
+      repeatCountInput.addEventListener('input', () => {
+        const v = Number(repeatCountInput.value);
+        if (v >= 2 && v <= 52) {
+          formRepeatCount = v;
+          syncRepeatUI();
+        }
+      });
+
       methodTagsEl.addEventListener('click', (e) => {
         const btn = e.target.closest('.tag-btn');
         if (!btn) return;
@@ -2062,22 +2719,150 @@
         contentInput.focus();
       });
 
+      // 저장 처리
       itemFormEl.addEventListener('submit', (e) => {
         e.preventDefault();
         const date = dateInput.value;
-        const endDate = (formMultiDay && endDateInput.value && endDateInput.value > date)
-          ? endDateInput.value
-          : '';
+        const nights = (formMultiDay && endDateInput.value && endDateInput.value > date)
+          ? diffDays(date, endDateInput.value)
+          : 0;
+        const endDate = nights > 0 ? formatDateStr(addDays(parseDateStr(date), nights)) : '';
         const time = timeInput.value || '';
         const target = targetInput.value.trim();
         const content = contentInput.value.trim();
         if (!date || !target || !content) return;
 
-        if (editingId) {
-          const idx = items.findIndex(it => it.id === editingId);
-          if (idx !== -1) {
-            items[idx] = {
-              ...items[idx],
+        // 1) 기존 반복 시리즈 일정 수정
+        if (editingId && editingSeriesId) {
+          if (seriesEditScope === 'future') {
+            const deltaDays = diffDays(editingOrigDate, date);
+            items = items.map(it => {
+              if (it.seriesId === editingSeriesId && it.date >= editingOrigDate) {
+                const shiftedDate = deltaDays !== 0
+                  ? formatDateStr(addDays(parseDateStr(it.date), deltaDays))
+                  : it.date;
+                const shiftedEnd = nights > 0
+                  ? formatDateStr(addDays(parseDateStr(shiftedDate), nights))
+                  : '';
+                return {
+                  ...it,
+                  type: formType,
+                  date: shiftedDate,
+                  endDate: shiftedEnd,
+                  time,
+                  important: formImportant,
+                  method: formType === 'work' ? formMethod : '',
+                  target,
+                  content
+                };
+              }
+              return it;
+            });
+          } else {
+            const idx = items.findIndex(it => it.id === editingId);
+            if (idx !== -1) {
+              items[idx] = {
+                ...items[idx],
+                type: formType,
+                date,
+                endDate,
+                time,
+                important: formImportant,
+                method: formType === 'work' ? formMethod : '',
+                target,
+                content
+              };
+            }
+          }
+        }
+        // 2) 새 반복 등록 또는 단일 일정에 반복 새로 적용
+        else if (formRepeatType !== 'none') {
+          const occDates = computeRepeatDates();
+          const newSeriesId = `ser_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          const repLabel = buildRepeatLabel();
+          const baseTs = Date.now();
+
+          if (editingId) {
+            // 기존 단일 일정을 첫 번째 반복 항목으로 갱신하고 나머지 날짜 추가
+            const idx = items.findIndex(it => it.id === editingId);
+            if (idx !== -1) {
+              const firstDate = occDates[0];
+              const firstEnd = nights > 0 ? formatDateStr(addDays(parseDateStr(firstDate), nights)) : '';
+              items[idx] = {
+                ...items[idx],
+                type: formType,
+                date: firstDate,
+                endDate: firstEnd,
+                time,
+                important: formImportant,
+                method: formType === 'work' ? formMethod : '',
+                target,
+                content,
+                seriesId: newSeriesId,
+                repeatLabel: repLabel
+              };
+            }
+            for (let i = 1; i < occDates.length; i++) {
+              const dStr = occDates[i];
+              const eStr = nights > 0 ? formatDateStr(addDays(parseDateStr(dStr), nights)) : '';
+              items.push({
+                id: `${baseTs}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+                type: formType,
+                date: dStr,
+                endDate: eStr,
+                time,
+                important: formImportant,
+                method: formType === 'work' ? formMethod : '',
+                target,
+                content,
+                done: false,
+                seriesId: newSeriesId,
+                repeatLabel: repLabel,
+                createdAt: baseTs + i
+              });
+            }
+          } else {
+            occDates.forEach((dStr, i) => {
+              const eStr = nights > 0 ? formatDateStr(addDays(parseDateStr(dStr), nights)) : '';
+              items.push({
+                id: `${baseTs}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+                type: formType,
+                date: dStr,
+                endDate: eStr,
+                time,
+                important: formImportant,
+                method: formType === 'work' ? formMethod : '',
+                target,
+                content,
+                done: false,
+                seriesId: occDates.length > 1 ? newSeriesId : '',
+                repeatLabel: occDates.length > 1 ? repLabel : '',
+                createdAt: baseTs + i
+              });
+            });
+          }
+          selectedDate = occDates[0];
+        }
+        // 3) 일반 단일 일정 수정 또는 추가
+        else {
+          if (editingId) {
+            const idx = items.findIndex(it => it.id === editingId);
+            if (idx !== -1) {
+              items[idx] = {
+                ...items[idx],
+                type: formType,
+                date,
+                endDate,
+                time,
+                important: formImportant,
+                method: formType === 'work' ? formMethod : '',
+                target,
+                content
+              };
+            }
+          } else {
+            items.push({
+              id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
               type: formType,
               date,
               endDate,
@@ -2085,40 +2870,57 @@
               important: formImportant,
               method: formType === 'work' ? formMethod : '',
               target,
-              content
-            };
+              content,
+              done: false,
+              seriesId: '',
+              repeatLabel: '',
+              createdAt: Date.now()
+            });
           }
-        } else {
-          items.push({
-            id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-            type: formType,
-            date,
-            endDate,
-            time,
-            important: formImportant,
-            method: formType === 'work' ? formMethod : '',
-            target,
-            content,
-            done: false,
-            createdAt: Date.now()
-          });
+          selectedDate = date;
         }
 
         saveItems();
-        selectedDate = date;
-        weekStart = getMonday(parseDateStr(date));
+        weekStart = getMonday(parseDateStr(selectedDate));
         if (viewMode === 'overdue') viewMode = 'day';
         closeItemModal();
         renderAll();
       });
 
+      // 삭제 처리
       deleteBtn.addEventListener('click', () => {
         if (!editingId) return;
+        if (editingSeriesId) {
+          const futureCnt = items.filter(it => it.seriesId === editingSeriesId && it.date >= editingOrigDate).length;
+          delFutureOptBtn.textContent = `이후 반복 일정 모두 삭제 (${futureCnt}건)`;
+          deleteConfirmBox.classList.remove('hidden');
+          modalFooterEl.classList.add('hidden');
+          return;
+        }
         if (!confirm('이 일정을 삭제할까요?')) return;
         items = items.filter(it => it.id !== editingId);
         saveItems();
         closeItemModal();
         renderAll();
+      });
+
+      delSingleOptBtn.addEventListener('click', () => {
+        items = items.filter(it => it.id !== editingId);
+        saveItems();
+        closeItemModal();
+        renderAll();
+      });
+
+      delFutureOptBtn.addEventListener('click', () => {
+        items = items.filter(it => !(it.seriesId === editingSeriesId && it.date >= editingOrigDate));
+        saveItems();
+        closeItemModal();
+        renderAll();
+      });
+
+      delCancelOptBtn.addEventListener('click', () => {
+        deleteConfirmBox.classList.add('hidden');
+        modalFooterEl.classList.remove('hidden');
       });
 
       // 설정 모달 이벤트
@@ -2176,6 +2978,8 @@
               target: it.target || '',
               content: it.content || '',
               done: Boolean(it.done),
+              seriesId: typeof it.seriesId === 'string' ? it.seriesId : '',
+              repeatLabel: typeof it.repeatLabel === 'string' ? it.repeatLabel : '',
               createdAt: it.createdAt || Date.now()
             }));
             saveItems();
