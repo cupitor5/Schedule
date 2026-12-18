@@ -103,6 +103,7 @@
       z-index: 20;
       background: #ffffff;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      border-bottom: 1px solid var(--border);
     }
 
     .app-bar {
@@ -213,8 +214,7 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 4px;
-      padding: 4px 10px 10px;
-      border-bottom: 1px solid var(--border);
+      padding: 4px 10px 8px;
       user-select: none;
     }
 
@@ -229,7 +229,7 @@
       justify-content: center;
       gap: 3px;
       cursor: pointer;
-      min-height: 64px;
+      min-height: 62px;
       transition: background 0.15s, border-color 0.15s;
     }
 
@@ -291,6 +291,83 @@
     .dot.appt { background: var(--appt); }
     .dot.appt.done-only { background: #6ee7b7; }
     .dot-star { color: var(--star); font-size: 11px; font-weight: 900; }
+
+    /* 여러 날 연결 일정 띠 (주간 바 하단) */
+    .multiday-lanes {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0 10px 10px;
+      user-select: none;
+    }
+
+    .multiday-lanes:empty {
+      display: none;
+    }
+
+    .multiday-lane {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .span-bar {
+      border: none;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: inherit;
+      color: #ffffff;
+      background: var(--appt);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
+    .span-bar.type-work {
+      background: var(--work);
+    }
+
+    .span-bar.is-important:not(.is-done) {
+      box-shadow: inset 0 0 0 1.5px #fde68a, 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
+    .span-bar.is-done {
+      background: #cbd5e1;
+      color: #475569;
+      text-decoration: line-through;
+      box-shadow: none;
+    }
+
+    .span-bar.cont-left {
+      border-top-left-radius: 2px;
+      border-bottom-left-radius: 2px;
+    }
+
+    .span-bar.cont-right {
+      border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px;
+    }
+
+    .span-bar-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .span-bar-arrow {
+      font-size: 9px;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
 
     /* 기한 지난 미완료 업무 배너 */
     .overdue-banner {
@@ -391,6 +468,7 @@
 
     .group-date.is-today { color: var(--work); }
     .group-date.is-overdue { color: var(--danger); }
+    .group-date.is-multi { color: var(--appt); }
 
     .card {
       background: var(--card);
@@ -406,6 +484,10 @@
 
     .card.type-appointment {
       border-left-color: var(--appt);
+    }
+
+    .card.is-multiday.type-appointment:not(.is-done) {
+      background: #f7fefb;
     }
 
     .card.is-important:not(.is-done) {
@@ -468,11 +550,26 @@
     .badge-appt { background: var(--appt-bg); color: var(--appt); }
     .badge-method { background: #f1f5f9; color: #334155; }
     .badge-star { background: var(--star-bg); color: #b45309; border: 1px solid #fde68a; }
+    .badge-span {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .badge-span.appt {
+      background: #d1fae5;
+      color: #047857;
+    }
 
     .time-text {
       font-size: 12px;
       font-weight: 700;
       color: #334155;
+    }
+
+    .card-range-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
     }
 
     .card-main {
@@ -493,7 +590,8 @@
     }
 
     .card.is-done .card-main,
-    .card.is-done .time-text {
+    .card.is-done .time-text,
+    .card.is-done .card-range-sub {
       text-decoration: line-through;
       color: #64748b;
     }
@@ -509,7 +607,7 @@
       margin-top: 4px;
     }
 
-    /* 하단 앱 네비게이션 바 (골프노트 스타일) */
+    /* 하단 앱 네비게이션 바 */
     .bottom-nav-wrap {
       position: fixed;
       left: 0;
@@ -754,6 +852,69 @@
       white-space: nowrap;
     }
 
+    /* 기간(여러 날) 설정 UI */
+    .duration-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dur-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #475569;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dur-btn.active {
+      border-color: var(--appt);
+      background: var(--appt);
+      color: #ffffff;
+    }
+
+    .dur-btn.active.work-mode {
+      border-color: var(--work);
+      background: var(--work);
+    }
+
+    .enddate-box {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .enddate-box .input {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 15px;
+    }
+
+    .duration-summary {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--appt);
+      background: var(--appt-bg);
+      border: 1px solid var(--appt-border);
+      padding: 6px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .duration-summary.work-mode {
+      color: var(--work);
+      background: var(--work-bg);
+      border-color: var(--work-border);
+    }
+
     .tag-row {
       display: flex;
       flex-wrap: wrap;
@@ -914,6 +1075,7 @@
       </div>
 
       <div class="week-strip" id="weekStrip"></div>
+      <div class="multiday-lanes" id="multidayLanes"></div>
     </div>
 
     <div class="overdue-banner" id="overdueBanner">
@@ -983,7 +1145,7 @@
         <div class="form-row">
           <div class="datetime-grid">
             <div>
-              <label class="form-label" for="dateInput">날짜 (필수)</label>
+              <label class="form-label" for="dateInput" id="dateLabel">날짜 (필수)</label>
               <input type="date" id="dateInput" class="input" required />
             </div>
             <div>
@@ -993,6 +1155,22 @@
                 <button type="button" class="clear-time-btn" id="clearTimeBtn">비움</button>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">기간 연결 (여행 · 출장 등 여러 날)</label>
+          <div class="duration-chips" id="durationChips">
+            <button type="button" class="dur-btn active" data-nights="0">당일</button>
+            <button type="button" class="dur-btn" data-nights="1">1박 2일</button>
+            <button type="button" class="dur-btn" data-nights="2">2박 3일</button>
+            <button type="button" class="dur-btn" data-nights="3">3박 4일</button>
+            <button type="button" class="dur-btn" data-nights="custom">직접 선택</button>
+          </div>
+          <div class="enddate-box hidden" id="endDateBox">
+            <span style="font-size:12px;font-weight:700;color:#475569;white-space:nowrap;">종료일</span>
+            <input type="date" id="endDateInput" class="input" />
+            <span class="duration-summary" id="durationSummary">1박 2일</span>
           </div>
         </div>
 
@@ -1060,12 +1238,15 @@
       let formType = 'work';
       let formImportant = false;
       let formMethod = '';
+      let formMultiDay = false;
+      let formNights = 0;
 
       // DOM 요소
       const todaySummaryPill = document.getElementById('todaySummaryPill');
       const weekTitleEl = document.getElementById('weekTitle');
       const weekRangeEl = document.getElementById('weekRange');
       const weekStripEl = document.getElementById('weekStrip');
+      const multidayLanesEl = document.getElementById('multidayLanes');
       const overdueBannerEl = document.getElementById('overdueBanner');
       const overdueTextEl = document.getElementById('overdueText');
       const overdueActionEl = document.getElementById('overdueAction');
@@ -1085,9 +1266,14 @@
       const typeWorkBtn = document.getElementById('typeWorkBtn');
       const typeApptBtn = document.getElementById('typeApptBtn');
       const starToggleBtn = document.getElementById('starToggleBtn');
+      const dateLabel = document.getElementById('dateLabel');
       const dateInput = document.getElementById('dateInput');
       const timeInput = document.getElementById('timeInput');
       const timeLabel = document.getElementById('timeLabel');
+      const durationChipsEl = document.getElementById('durationChips');
+      const endDateBox = document.getElementById('endDateBox');
+      const endDateInput = document.getElementById('endDateInput');
+      const durationSummaryEl = document.getElementById('durationSummary');
       const methodRow = document.getElementById('methodRow');
       const methodTagsEl = document.getElementById('methodTags');
       const targetLabel = document.getElementById('targetLabel');
@@ -1134,6 +1320,12 @@
         return new Date(y, m - 1, d);
       }
 
+      function diffDays(startStr, endStr) {
+        const d1 = parseDateStr(startStr);
+        const d2 = parseDateStr(endStr);
+        return Math.round((d2 - d1) / 86400000);
+      }
+
       function getMonday(d) {
         const date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
         const day = date.getDay();
@@ -1146,6 +1338,28 @@
         const res = new Date(d.getFullYear(), d.getMonth(), d.getDate());
         res.setDate(res.getDate() + n);
         return res;
+      }
+
+      function getItemEndDate(it) {
+        return (it.endDate && it.endDate > it.date) ? it.endDate : it.date;
+      }
+
+      function isMultiDay(it) {
+        return Boolean(it.endDate && it.endDate > it.date);
+      }
+
+      function getDurationLabel(startStr, endStr) {
+        const nights = diffDays(startStr, endStr);
+        if (nights <= 0) return '당일';
+        return `${nights}박 ${nights + 1}일`;
+      }
+
+      function coversDate(it, dateStr) {
+        return it.date <= dateStr && getItemEndDate(it) >= dateStr;
+      }
+
+      function overlapsRange(it, startStr, endStr) {
+        return it.date <= endStr && getItemEndDate(it) >= startStr;
       }
 
       function getKoreanDow(dateStr) {
@@ -1195,6 +1409,7 @@
       function renderAll() {
         renderHeader();
         renderWeekStrip();
+        renderMultiDayLanes();
         renderOverdueBanner();
         renderBottomNav();
         renderList();
@@ -1202,7 +1417,7 @@
 
       function renderHeader() {
         const todayStr = getTodayStr();
-        const todayItems = items.filter(it => it.date === todayStr);
+        const todayItems = items.filter(it => coversDate(it, todayStr));
         const todayOpen = todayItems.filter(it => !it.done).length;
         todaySummaryPill.textContent = todayOpen > 0 ? `오늘 미완료 ${todayOpen}건` : `오늘 ${todayItems.length}건`;
 
@@ -1221,7 +1436,7 @@
         for (let i = 0; i < 7; i++) {
           const d = addDays(weekStart, i);
           const dateStr = formatDateStr(d);
-          const dayItems = items.filter(it => it.date === dateStr);
+          const dayItems = items.filter(it => coversDate(it, dateStr));
 
           const hasImportant = dayItems.some(it => it.important && !it.done);
           const workItems = dayItems.filter(it => it.type === 'work');
@@ -1256,9 +1471,97 @@
         weekStripEl.innerHTML = html;
       }
 
+      /* 주간 바 하단 연속 일정 연결 띠 렌더링 */
+      function renderMultiDayLanes() {
+        const weekStartStr = formatDateStr(weekStart);
+        const weekEndStr = formatDateStr(addDays(weekStart, 6));
+
+        let multiItems = items.filter(it => isMultiDay(it) && overlapsRange(it, weekStartStr, weekEndStr));
+        if (viewMode === 'important') {
+          multiItems = multiItems.filter(it => it.important);
+        } else {
+          multiItems = applyFilter(multiItems);
+        }
+
+        if (multiItems.length === 0) {
+          multidayLanesEl.innerHTML = '';
+          return;
+        }
+
+        const segments = multiItems.map(it => {
+          const endDate = getItemEndDate(it);
+          const contLeft = it.date < weekStartStr;
+          const contRight = endDate > weekEndStr;
+          const startCol = contLeft ? 0 : diffDays(weekStartStr, it.date);
+          const endCol = contRight ? 6 : diffDays(weekStartStr, endDate);
+          return {
+            item: it,
+            startCol,
+            endCol,
+            span: endCol - startCol + 1,
+            contLeft,
+            contRight
+          };
+        });
+
+        segments.sort((a, b) => {
+          if (a.startCol !== b.startCol) return a.startCol - b.startCol;
+          if (b.span !== a.span) return b.span - a.span;
+          return (a.item.createdAt || 0) - (b.item.createdAt || 0);
+        });
+
+        // 겹치지 않는 일정끼리 같은 줄(lane)에 배치
+        const lanes = [];
+        segments.forEach(seg => {
+          let placed = false;
+          for (const lane of lanes) {
+            if (lane.lastEnd < seg.startCol) {
+              lane.segs.push(seg);
+              lane.lastEnd = seg.endCol;
+              placed = true;
+              break;
+            }
+          }
+          if (!placed) {
+            lanes.push({ lastEnd: seg.endCol, segs: [seg] });
+          }
+        });
+
+        multidayLanesEl.innerHTML = lanes.map(lane => {
+          const barsHtml = lane.segs.map(seg => {
+            const it = seg.item;
+            const durText = getDurationLabel(it.date, getItemEndDate(it));
+            const titleText = it.target ? `${it.target} · ${it.content}` : it.content;
+            const classes = [
+              'span-bar',
+              it.type === 'work' ? 'type-work' : 'type-appointment',
+              it.important ? 'is-important' : '',
+              it.done ? 'is-done' : '',
+              seg.contLeft ? 'cont-left' : '',
+              seg.contRight ? 'cont-right' : ''
+            ].filter(Boolean).join(' ');
+
+            return `
+              <button
+                type="button"
+                class="${classes}"
+                style="grid-column: ${seg.startCol + 1} / ${seg.endCol + 2};"
+                data-id="${escapeHtml(it.id)}"
+                title="${escapeHtml(titleText)} (${durText})"
+              >
+                ${seg.contLeft ? '<span class="span-bar-arrow">◀</span>' : ''}
+                <span class="span-bar-text">${it.important ? '★ ' : ''}${escapeHtml(titleText)} (${durText})</span>
+                ${seg.contRight ? '<span class="span-bar-arrow">▶</span>' : ''}
+              </button>
+            `;
+          }).join('');
+          return `<div class="multiday-lane">${barsHtml}</div>`;
+        }).join('');
+      }
+
       function getOverdueItems() {
         const todayStr = getTodayStr();
-        return items.filter(it => it.type === 'work' && !it.done && it.date < todayStr);
+        return items.filter(it => it.type === 'work' && !it.done && getItemEndDate(it) < todayStr);
       }
 
       function renderOverdueBanner() {
@@ -1308,15 +1611,33 @@
         return arr;
       }
 
-      function renderCard(it) {
+      function renderCard(it, contextDateStr) {
         const isWork = it.type === 'work';
+        const multi = isMultiDay(it);
+        const endDate = getItemEndDate(it);
+
         const timeStr = it.time
           ? (isWork ? `${it.time}까지` : it.time)
-          : '시간 미정';
+          : (multi ? '종일' : '시간 미정');
+
+        let spanBadgeHtml = '';
+        let rangeSubHtml = '';
+        if (multi) {
+          const durText = getDurationLabel(it.date, endDate);
+          let dayStepText = '';
+          if (contextDateStr) {
+            const step = diffDays(it.date, contextDateStr) + 1;
+            const total = diffDays(it.date, endDate) + 1;
+            dayStepText = ` · ${step}/${total}일차`;
+          }
+          spanBadgeHtml = `<span class="badge badge-span ${isWork ? '' : 'appt'}">${durText}${dayStepText}</span>`;
+          rangeSubHtml = `<div class="card-range-sub">📅 ${formatShortDate(it.date)} ~ ${formatShortDate(endDate)}</div>`;
+        }
 
         const cardClasses = [
           'card',
           isWork ? 'type-work' : 'type-appointment',
+          multi ? 'is-multiday' : '',
           it.important ? 'is-important' : '',
           it.done ? 'is-done' : ''
         ].filter(Boolean).join(' ');
@@ -1329,10 +1650,12 @@
             <div class="card-body" data-action="edit">
               <div class="card-meta">
                 ${it.important ? '<span class="badge badge-star">★ 중요</span>' : ''}
+                ${spanBadgeHtml}
                 <span class="time-text">${escapeHtml(timeStr)}</span>
                 <span class="badge ${isWork ? 'badge-work' : 'badge-appt'}">${isWork ? '업무' : '약속'}</span>
                 ${isWork && it.method ? `<span class="badge badge-method">${escapeHtml(it.method)}</span>` : ''}
               </div>
+              ${rangeSubHtml}
               <div class="card-main">
                 <span class="card-target">${escapeHtml(it.target)}</span><span class="card-sep">·</span><span>${escapeHtml(it.content)}</span>
               </div>
@@ -1352,13 +1675,13 @@
           targetList = items.filter(it => it.important);
           sectionTitleEl.textContent = '★ 중요 일정 전체';
         } else if (viewMode === 'day') {
-          targetList = items.filter(it => it.date === selectedDate);
+          targetList = items.filter(it => coversDate(it, selectedDate));
           const prefix = selectedDate === todayStr ? '오늘 · ' : '';
           sectionTitleEl.textContent = `${prefix}${formatFullDate(selectedDate)}`;
         } else {
           const startStr = formatDateStr(weekStart);
           const endStr = formatDateStr(addDays(weekStart, 6));
-          targetList = items.filter(it => it.date >= startStr && it.date <= endStr);
+          targetList = items.filter(it => overlapsRange(it, startStr, endStr));
           sectionTitleEl.textContent = '이번 주 전체 일정';
         }
 
@@ -1376,10 +1699,50 @@
         }
 
         if (viewMode === 'day') {
-          listWrapEl.innerHTML = filtered.map(renderCard).join('');
+          // 일간 화면에서는 연속 일정을 상단에, 당일 일정을 아래에 배치
+          const multiFirst = filtered.slice().sort((a, b) => {
+            const ma = isMultiDay(a) ? 0 : 1;
+            const mb = isMultiDay(b) ? 0 : 1;
+            if (ma !== mb) return ma - mb;
+            const ta = a.time ? a.time : '99:99';
+            const tb = b.time ? b.time : '99:99';
+            if (ta !== tb) return ta.localeCompare(tb);
+            return (a.createdAt || 0) - (b.createdAt || 0);
+          });
+          listWrapEl.innerHTML = multiFirst.map(it => renderCard(it, selectedDate)).join('');
           return;
         }
 
+        if (viewMode === 'week') {
+          const multiItems = filtered.filter(it => isMultiDay(it));
+          const singleItems = filtered.filter(it => !isMultiDay(it));
+
+          let html = '';
+          if (multiItems.length > 0) {
+            html += `<div class="group-date is-multi">🗓 이번 주 연속 일정 (${multiItems.length}건)</div>`;
+            html += multiItems.map(it => renderCard(it, null)).join('');
+          }
+
+          const grouped = {};
+          singleItems.forEach(it => {
+            if (!grouped[it.date]) grouped[it.date] = [];
+            grouped[it.date].push(it);
+          });
+
+          html += Object.keys(grouped).sort().map(dateStr => {
+            const isToday = dateStr === todayStr;
+            const label = `${formatFullDate(dateStr)}${isToday ? ' · 오늘' : ''}`;
+            return `
+              <div class="group-date ${isToday ? 'is-today' : ''}">${label}</div>
+              ${grouped[dateStr].map(it => renderCard(it, null)).join('')}
+            `;
+          }).join('');
+
+          listWrapEl.innerHTML = html;
+          return;
+        }
+
+        // 중요 / 기한 경과 모드는 시작일 기준 그룹 표시
         const grouped = {};
         filtered.forEach(it => {
           if (!grouped[it.date]) grouped[it.date] = [];
@@ -1393,11 +1756,43 @@
           const label = `${formatFullDate(dateStr)}${isToday ? ' · 오늘' : ''}`;
           return `
             <div class="group-date ${cls}">${label}</div>
-            ${grouped[dateStr].map(renderCard).join('')}
+            ${grouped[dateStr].map(it => renderCard(it, null)).join('')}
           `;
         }).join('');
 
         listWrapEl.innerHTML = html;
+      }
+
+      /* 폼 기간 UI 동기화 */
+      function syncDurationUI() {
+        const isWork = formType === 'work';
+        const startStr = dateInput.value || getTodayStr();
+        endDateInput.min = startStr;
+
+        if (!formMultiDay || formNights <= 0) {
+          formMultiDay = false;
+          formNights = 0;
+          endDateInput.value = '';
+          endDateBox.classList.add('hidden');
+          dateLabel.textContent = '날짜 (필수)';
+        } else {
+          const endStr = formatDateStr(addDays(parseDateStr(startStr), formNights));
+          endDateInput.value = endStr;
+          endDateBox.classList.remove('hidden');
+          dateLabel.textContent = '시작일 (필수)';
+          durationSummaryEl.textContent = getDurationLabel(startStr, endStr);
+          durationSummaryEl.classList.toggle('work-mode', isWork);
+        }
+
+        const activePreset = !formMultiDay
+          ? '0'
+          : ([1, 2, 3].includes(formNights) ? String(formNights) : 'custom');
+
+        durationChipsEl.querySelectorAll('.dur-btn').forEach(btn => {
+          const isActive = btn.dataset.nights === activePreset;
+          btn.classList.toggle('active', isActive);
+          btn.classList.toggle('work-mode', isActive && isWork);
+        });
       }
 
       function syncFormUI() {
@@ -1408,16 +1803,18 @@
         starToggleBtn.classList.toggle('active', formImportant);
         starToggleBtn.textContent = formImportant ? '★ 중요' : '☆ 중요';
 
-        timeLabel.textContent = isWork ? '마감 시한 (선택)' : '약속 시간 (선택)';
+        timeLabel.textContent = isWork ? '마감 시한 (선택)' : '시작/약속 시간 (선택)';
         targetLabel.textContent = isWork ? '전달 대상 (필수)' : '대상 / 장소 (필수)';
-        targetInput.placeholder = isWork ? '예: 김팀장, ○○과' : '예: 이과장, 강남역';
-        contentLabel.textContent = isWork ? '전달할 업무 내용 (필수)' : '약속 내용 (필수)';
-        contentInput.placeholder = isWork ? '전달할 업무 내용을 입력하세요' : '약속 내용이나 메모를 입력하세요';
+        targetInput.placeholder = isWork ? '예: 김팀장, ○○과' : '예: 가족, 제주도';
+        contentLabel.textContent = isWork ? '전달할 업무 내용 (필수)' : '약속 / 여행 내용 (필수)';
+        contentInput.placeholder = isWork ? '전달할 업무 내용을 입력하세요' : '예: 겨울 가족여행, 워크숍 등';
 
         methodRow.classList.toggle('hidden', !isWork);
         methodTagsEl.innerHTML = METHODS.map(m => `
           <button type="button" class="tag-btn ${formMethod === m ? 'active' : ''}" data-method="${m}">${m}</button>
         `).join('');
+
+        syncDurationUI();
       }
 
       function populateTargetSuggestions() {
@@ -1447,6 +1844,8 @@
         formType = activeFilter === 'appointment' ? 'appointment' : 'work';
         formImportant = viewMode === 'important' || activeFilter === 'important';
         formMethod = '';
+        formMultiDay = false;
+        formNights = 0;
 
         dateInput.value = (viewMode === 'overdue' || viewMode === 'important') ? getTodayStr() : selectedDate;
         timeInput.value = '';
@@ -1475,6 +1874,14 @@
         timeInput.value = item.time || '';
         targetInput.value = item.target || '';
         contentInput.value = item.content || '';
+
+        if (isMultiDay(item)) {
+          formMultiDay = true;
+          formNights = diffDays(item.date, item.endDate);
+        } else {
+          formMultiDay = false;
+          formNights = 0;
+        }
 
         syncFormUI();
         populateTargetSuggestions();
@@ -1513,6 +1920,12 @@
         selectedDate = cell.dataset.date;
         viewMode = 'day';
         renderAll();
+      });
+
+      multidayLanesEl.addEventListener('click', (e) => {
+        const bar = e.target.closest('.span-bar');
+        if (!bar) return;
+        openEditModal(bar.dataset.id);
       });
 
       overdueBannerEl.addEventListener('click', () => {
@@ -1596,6 +2009,44 @@
         timeInput.value = '';
       });
 
+      dateInput.addEventListener('change', () => {
+        if (!dateInput.value) return;
+        syncDurationUI();
+      });
+
+      durationChipsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.dur-btn');
+        if (!btn) return;
+        const val = btn.dataset.nights;
+        if (val === '0') {
+          formMultiDay = false;
+          formNights = 0;
+        } else if (val === 'custom') {
+          formMultiDay = true;
+          if (formNights <= 0) formNights = 4;
+          syncDurationUI();
+          endDateInput.focus();
+          return;
+        } else {
+          formMultiDay = true;
+          formNights = Number(val);
+        }
+        syncDurationUI();
+      });
+
+      endDateInput.addEventListener('change', () => {
+        const startStr = dateInput.value || getTodayStr();
+        const endStr = endDateInput.value;
+        if (!endStr || endStr <= startStr) {
+          formMultiDay = false;
+          formNights = 0;
+        } else {
+          formMultiDay = true;
+          formNights = diffDays(startStr, endStr);
+        }
+        syncDurationUI();
+      });
+
       methodTagsEl.addEventListener('click', (e) => {
         const btn = e.target.closest('.tag-btn');
         if (!btn) return;
@@ -1614,6 +2065,9 @@
       itemFormEl.addEventListener('submit', (e) => {
         e.preventDefault();
         const date = dateInput.value;
+        const endDate = (formMultiDay && endDateInput.value && endDateInput.value > date)
+          ? endDateInput.value
+          : '';
         const time = timeInput.value || '';
         const target = targetInput.value.trim();
         const content = contentInput.value.trim();
@@ -1626,6 +2080,7 @@
               ...items[idx],
               type: formType,
               date,
+              endDate,
               time,
               important: formImportant,
               method: formType === 'work' ? formMethod : '',
@@ -1638,6 +2093,7 @@
             id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
             type: formType,
             date,
+            endDate,
             time,
             important: formImportant,
             method: formType === 'work' ? formMethod : '',
@@ -1713,6 +2169,7 @@
               id: it.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
               type: it.type === 'appointment' ? 'appointment' : 'work',
               date: it.date,
+              endDate: (typeof it.endDate === 'string' && it.endDate > it.date) ? it.endDate : '',
               time: it.time || '',
               important: Boolean(it.important),
               method: it.type === 'work' ? (it.method || '') : '',
